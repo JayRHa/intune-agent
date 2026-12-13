@@ -27,11 +27,18 @@ Python-based agent for Microsoft Intune device management automation and monitor
 - Azure subscription with an active Intune license
 - Azure AI Foundry resource with a deployed model (GPT-4o or GPT-4)
 - An app registration in Entra ID with Graph API permissions
-- Python 3.10+ (3.10+ required for Microsoft Agent Framework)
+- Python 3.12
 
 <a id="setup"></a>
 
 ## Quickstart
+
+To check both entry points without an Azure login, install the requirements and run `python test_offline.py`. The two synthetic devices produce `{"total": 2}`. The test exits both prompts before a model request.
+
+Both modes register read-only tools by default. The former sync, restart and retire tools are available only when the operator sets `INTUNE_ENABLE_DEVICE_ACTIONS=1` before launch. Use a separate, least-privileged app registration for inventory and leave changes disabled on production devices. The setup script creates Azure resources and permissions. Review it before running it.
+
+The framework client uses the app registration credential for the Azure OpenAI deployment. The direct SDK entry point uses its API key.
+
 
 1. Clone the repository
 
